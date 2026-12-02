@@ -1,0 +1,16 @@
+# Local credentials and generated secrets
+.env
+.env.*
+!.env.example
+*.key
+*.keytab
+*.p12
+*.pfx
+*.kdb
+krb5cc*
+*.pcap
+*.pcapng
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db

@@ -1,36 +1,26 @@
-# Network-Security-Labs
-A collection of hands-on network security experiments conducted as part of the Cybersecurity program at Birzeit University.
-Network Security Labs
-Linux
+# Network Security Labs
 
-Docker
+Hands-on network security experiments completed as part of the Cybersecurity program at Birzeit University (CSEC3310).
 
-Python
+**Focus:** Network security · Authentication · Cryptography · Traffic analysis
 
-Scapy
+## Lab portfolio
 
-Wireshark
+| Lab | Topic | Technologies |
+| --- | --- | --- |
+| 04 | [ARP Poisoning & MITM](Experiment-04-ARP-MITM/) | Linux, Docker, Python, Scapy |
+| 05 | [Kerberos Authentication](Experiment-05-Kerberos/) | Kerberos, SSH, GSSAPI, Docker |
+| 06 | [X.509, PKI & TLS](Experiment-06-X509-PKI-TLS/) | OpenSSL, PKI, TLS |
 
-OpenSSL
+## Skills demonstrated
 
-Kerberos
+- Network protocol analysis and security troubleshooting
+- Linux administration and containerized lab environments
+- Ticket-based authentication and access control
+- Digital certificates and cryptographic trust
 
+## Scope and documentation
 
-A collection of hands-on network security experiments conducted as part of the Cybersecurity program at Birzeit University.
+All experiments were conducted in isolated, authorized educational environments. Each lab has its own overview. Full reports and supporting evidence are pending publication review.
 
-Lab Experiments
-Experiment	Topic
-04	ARP Poisoning & MITM
-05	Kerberos Authentication
-06	X.509, PKI & TLS
-
-Skills Demonstrated
-- Network traffic analysis
-- Authentication and access control
-- Public key infrastructure
-- Linux administration
-- Containerized security environments
-  
-Disclaimer
-
-All experiments were conducted in isolated, authorized educational lab environments.
+Course-provided materials remain subject to their original permissions.
