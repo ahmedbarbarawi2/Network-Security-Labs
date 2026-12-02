@@ -1,0 +1,28 @@
+# Independently written lab example; no ports are published.
+services:
+  kdc:
+    image: ubuntu:22.04
+    hostname: kerberos.netsec.net
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./config:/lab:ro
+    networks:
+      labnet:
+        ipv4_address: 172.28.0.2
+        aliases:
+          - kerberos.netsec.net
+  client:
+    image: ubuntu:22.04
+    hostname: client.netsec.net
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./config:/lab:ro
+    networks:
+      labnet:
+        ipv4_address: 172.28.0.3
+networks:
+  labnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

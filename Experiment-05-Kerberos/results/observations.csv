@@ -1,0 +1,7 @@
+test,observed_result,source_page
+GSSAPI SSH authentication,successful,6
+Credential cache,TGT and SSH host ticket,6
+Password fallback after kdestroy,password prompted,7
+TGT renewal,expiry extended by 29 seconds,8
+Renewal policy,seven-day request capped at one day,10
+Kerberos packet capture,zero packets,11

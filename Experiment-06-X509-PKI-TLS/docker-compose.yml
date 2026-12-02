@@ -1,0 +1,41 @@
+# Independently written public example. Shared data must not contain private keys.
+services:
+  ca:
+    image: ubuntu:22.04
+    hostname: ca.bzu.lab
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./shared:/shared
+    networks:
+      labnet:
+        ipv4_address: 192.168.56.12
+        aliases:
+          - ca.bzu.lab
+  server1:
+    image: ubuntu:22.04
+    hostname: server1.bzu.lab
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./shared:/shared
+    networks:
+      labnet:
+        ipv4_address: 192.168.56.10
+        aliases:
+          - server1.bzu.lab
+  client1:
+    image: ubuntu:22.04
+    hostname: client1.bzu.lab
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./shared:/shared
+    networks:
+      labnet:
+        ipv4_address: 192.168.56.11
+        aliases:
+          - client1.bzu.lab
+networks:
+  labnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.56.0/24

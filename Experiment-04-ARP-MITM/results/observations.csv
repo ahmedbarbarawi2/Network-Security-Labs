@@ -1,0 +1,9 @@
+test,cache_condition,observed_result,source_page
+ARP request,existing,changed,16
+ARP request,absent,created,16
+ARP reply,existing,changed,16
+ARP reply,absent,not created,16
+Gratuitous ARP,existing,changed,16
+Gratuitous ARP,absent,not created,16
+Ping during redirection without relay,not applicable,4 sent; 0 received; 100% loss,24
+Telnet input during controlled test,not applicable,input replaced by Z characters,27

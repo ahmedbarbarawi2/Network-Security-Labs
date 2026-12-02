@@ -1,0 +1,26 @@
+# Independently written observation-only example; not the original course file.
+services:
+  hosta:
+    image: ubuntu:22.04
+    command: ["sleep", "infinity"]
+    networks:
+      labnet:
+        ipv4_address: 10.9.0.5
+  hostb:
+    image: ubuntu:22.04
+    command: ["sleep", "infinity"]
+    networks:
+      labnet:
+        ipv4_address: 10.9.0.6
+  hostm:
+    image: ubuntu:22.04
+    command: ["sleep", "infinity"]
+    networks:
+      labnet:
+        ipv4_address: 10.9.0.105
+networks:
+  labnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.9.0.0/24

@@ -1,0 +1,10 @@
+test,observed_result,source_page
+Root CA RSA key,4096 bits,4
+Server RSA key,2048 bits,5
+Certificate verification,OK,6
+Original signature,verification successful,11
+Modified signature,verification failure,11
+Encrypted reply,recovered plaintext,12
+TLS capture,21 packets,13
+TLS chain verification,return code 0,14
+Mutual TLS,not attempted,19

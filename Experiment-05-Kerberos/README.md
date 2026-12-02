@@ -1,44 +1,181 @@
-# Lab 05 — Kerberos Authentication and Ticket-Based SSH
+# Lab 05 — Kerberos Authentication & Ticket-Based SSH
 
-**Public portfolio report** · CSEC3310 · Birzeit University
+**Objective:** Authenticate an SSH user through Kerberos rather than entering a separate SSH password during ticket-based access.
 
-**Tools:** Ubuntu 22.04, Docker, Kerberos, OpenSSH, GSSAPI
+**Tools:** Docker, Ubuntu 22.04, MIT Kerberos, OpenSSH, GSSAPI.
 
-## Objective
+## 1. Environment and topology
 
-Configure ticket-based authentication in an isolated lab and verify SSH access using Kerberos service tickets.
+```mermaid
+flowchart LR
+  subgraph C["Client · 172.28.0.3"]
+    U["User / kinit"]
+    T["Ticket cache"]
+  end
+  subgraph S["Server · 172.28.0.2 · kerberos.netsec.net"]
+    KD["Kerberos KDC"]
+    SSH["OpenSSH / GSSAPI"]
+  end
+  U -->|"Request TGT"| KD
+  KD -->|"TGT / service ticket"| T
+  T -->|"SSH service ticket"| SSH
+```
 
-## Environment
+| Component | Original lab setting |
+|---|---|
+| Realm | NETSECLAB |
+| KDC and SSH server | kerberos.netsec.net |
+| Client | Ubuntu container |
+| Host service principal | host/kerberos.netsec.net@NETSECLAB |
 
-Ubuntu containers on a dedicated Docker bridge network hosted a Key Distribution Center (KDC), SSH service and client. The instructor-provided environment is summarized rather than redistributed.
+A second client existed but was not used in the login verification. For privacy and reuse, the example commands use the placeholder account labuser rather than the original personal account. The [Compose file](docker-compose.yml) and [Kerberos config](config/krb5.conf) are independently written examples based on the reported topology, not copies of course files.
 
-## Identity and trust
+## 2. Start the example lab
 
-Created a user principal and host service principal, configured the server keytab and obtained a ticket-granting ticket (TGT). The initial hostname mismatch was resolved by configuring the client to request the correct service identity.
+These setup commands are a public adaptation to help reproduce the workflow. They have not been executed during this publication update. Use a private Docker environment, no published ports, and new test passwords.
 
-## Authentication result
+```bash
+docker compose up -d
+docker compose exec kdc bash
+# On KDC
+apt-get update
+apt-get install -y krb5-kdc krb5-admin-server openssh-server
+# Use NETSECLAB and kerberos.netsec.net if prompted.
+# Install the provided example krb5.conf before initializing the realm.
+cp /lab/krb5.conf /etc/krb5.conf
+# Initialize only a NEW realm, never an existing KDC database.
+krb5_newrealm
+service krb5-kdc restart
+service krb5-admin-server restart
+```
 
-SSH reported successful authentication using GSSAPI. A remote identity check returned the expected test user and the credential cache listed both a TGT and host service ticket. Removing cached tickets caused a separate ordinary SSH test to prompt for a password.
+On the client:
 
-## Ticket policy results
+```bash
+docker compose exec client bash
+apt-get update
+apt-get install -y krb5-user openssh-client
+cp /lab/krb5.conf /etc/krb5.conf
+getent hosts kerberos.netsec.net
+```
 
-Renewing a one-hour TGT extended its expiry by 29 seconds while the original seven-day renewal deadline stayed unchanged. The administrator then changed the maximum ticket lifetime from 10 hours to 1 hour and the renewable lifetime from 7 days to 1 day. A subsequent seven-day request was capped at one day.
+## 3. User and host principals
 
-| Policy | Original | Updated |
-| --- | --- | --- |
-| Maximum ticket lifetime | 10 hours | 1 hour |
-| Maximum renewable lifetime | 7 days | 1 day |
+On the KDC, in a fresh lab:
 
-## Security takeaways
+```bash
+kadmin.local
+# Commands at the kadmin.local prompt:
+addprinc labuser@NETSECLAB
+addprinc -randkey host/kerberos.netsec.net
+ktadd host/kerberos.netsec.net
+listprincs
+quit
+klist -k -e /etc/krb5.keytab
+```
 
-Protect keytabs and credential caches, synchronize clocks, require pre-authentication and enforce suitable ticket lifetimes. KDC availability affects acquisition of new tickets.
+Enter a fresh test password when prompted. Never publish the keytab or credential cache. The original report (p. 4) lists AES-256 and AES-128 entries, both for the same service principal and key version 2.
 
-## Evidence and limitations
+## 4. Obtain a TGT
 
-Original report: page 6 (successful SSH authentication), pages 8-10 (renewal and policy), page 11 (discussion). The optional port-88 capture contained zero packets; no packet-level Kerberos exchange was verified. Original screenshots, personal identifiers and instructor-provided configuration are omitted.
+On the client:
 
-## Reference
+```bash
+kinit labuser@NETSECLAB
+klist
+```
 
-IETF RFC 4120, The Kerberos Network Authentication Service (V5), https://www.rfc-editor.org/rfc/rfc4120.
+The original report (p. 5) showed a ten-hour TGT. The TGT permits subsequent requests for service tickets; it is not itself the SSH service ticket.
 
-[Download public PDF report](Public-Lab-Report.pdf) · [All labs](../README.md)
+### Troubleshooting hostname resolution
+
+The first SSH attempt requested the wrong Docker-generated service name. The original fix was to use the server's fully qualified hostname, disable DNS canonicalization and reverse lookup in the lab configuration, and explicitly configure the KDC. See the provided config example. These settings reflect this isolated test, not a general production-hardening recommendation.
+
+## 5. Verify SSH using Kerberos
+
+On the KDC/SSH server, create a matching local Linux user:
+
+```bash
+adduser labuser
+# In /etc/ssh/sshd_config set:
+# GSSAPIAuthentication yes
+# Check configuration and restart.
+sshd -t
+service ssh restart
+```
+
+On the client, request a TGT and restrict SSH to the GSSAPI authentication method:
+
+```bash
+kinit labuser@NETSECLAB
+ssh -v -o GSSAPIAuthentication=yes -o GSSAPITrustDNS=no -o PreferredAuthentications=gssapi-with-mic labuser@kerberos.netsec.net whoami
+klist
+```
+
+Verify the SSH host key when prompted. Successful authentication should return the local test username and a host service ticket in the cache.
+
+![Original successful GSSAPI authentication](screenshots/gssapi-success.png)
+
+*Original report, Figure 7, p. 6. Cropped from the actual SSH trace; monochrome conversion only.*
+
+The original run obtained a TGT at 08:49:52, acquired the host ticket one second later, and the remote whoami returned the expected user. This confirmed GSSAPI authentication, not merely an ordinary password login.
+
+### Password fallback
+
+```bash
+kdestroy
+klist
+# Ordinary SSH may use password fallback if enabled on the lab server.
+ssh labuser@kerberos.netsec.net
+```
+
+The report's separate fallback test prompted for a password after tickets were removed (p. 7).
+
+## 6. Ticket lifetime and renewal
+
+```bash
+kinit -l 1h -r 7d labuser@NETSECLAB
+klist
+kinit -R
+klist
+```
+
+| Observed field | Original ticket | Renewed ticket |
+|---|---|---|
+| Valid starting | 08:42:13 | 08:42:42 |
+| Expires | 09:42:11 | 09:42:40 |
+| Renew until | 22 Nov, 08:42:11 | 22 Nov, 08:42:11 |
+
+Renewal refreshed the current validity by 29 seconds without extending the overall renewal deadline (p. 8).
+
+## 7. Apply principal limits
+
+In the lab KDC, inspect and adjust the test principal:
+
+```bash
+kadmin.local
+getprinc labuser@NETSECLAB
+modprinc -maxlife "1 hour" -maxrenewlife "1 day" labuser@NETSECLAB
+getprinc labuser@NETSECLAB
+quit
+```
+
+Repeat the seven-day renewal request on the client. The original report observed that the KDC capped the renewal window to one day (pp. 9–10).
+
+| Limit | Before | After |
+|---|---|---|
+| Maximum ticket life | 10 hours | 1 hour |
+| Maximum renewable life | 7 days | 1 day |
+
+## 8. Results and limitations
+
+- Ticket-based SSH authentication succeeded.
+- TGT renewal and maximum renewable lifetime were verified.
+- The optional port-88 capture contained zero packets. No Kerberos packet exchange was verified in Wireshark; the evidence is the SSH trace and ticket-cache output.
+- The KDC and SSH service shared the same container; stopping that container would stop both services.
+
+Protect keytabs and caches, use appropriate principal policies and synchronize clocks.
+
+[Observed results CSV](results/observations.csv) · [Public PDF summary](Public-Lab-Report.pdf)
+
+Source: original Experiment 5 report, pp. 2–11. The original instructor Compose file (appendix) is not redistributed. Reference: [RFC 4120](https://www.rfc-editor.org/rfc/rfc4120).

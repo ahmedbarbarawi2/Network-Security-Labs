@@ -1,17 +1,22 @@
-# Local secrets and generated files
+# Secrets and generated lab artifacts
 .env
 .env.*
 !.env.example
 *.key
-*.key.pem
 *.pem
 *.keytab
 *.p12
 *.pfx
 *.kdb
+*.csr
+*.srl
 krb5cc*
 *.pcap
 *.pcapng
+*.sig
+*.enc
+**/shared/
+**/private/
 __pycache__/
 .venv/
 .DS_Store
