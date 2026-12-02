@@ -1,0 +1,96 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [5 0 R 7 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4174 >>
+stream
+0.05 0.19 0.24 rg 0 758 612 34 re f
+1 1 1 rg BT /F2 10 Tf 1 0 0 1 42 771 Tm (NETWORK SECURITY LABS  /  CSEC3310) Tj ET
+0.10 0.40 0.46 rg BT /F2 9 Tf 1 0 0 1 42 733 Tm (PUBLIC PORTFOLIO REPORT) Tj ET
+0.15 0.19 0.23 rg BT /F2 22 Tf 1 0 0 1 42 709 Tm (Lab 05) Tj ET
+0.15 0.19 0.23 rg BT /F2 17 Tf 1 0 0 1 42 684 Tm (Kerberos Authentication and Ticket-Based SSH) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 660 Tm (Birzeit University | Authorized academic lab) Tj ET
+0.10 0.40 0.46 RG 42 646 m 570 646 l S
+0.10 0.40 0.46 rg BT /F2 9 Tf 1 0 0 1 42 627 Tm (TOOLS) Tj ET
+0.15 0.19 0.23 rg BT /F1 9 Tf 1 0 0 1 42 612 Tm (Ubuntu 22.04 | Docker | Kerberos | OpenSSH | GSSAPI) Tj ET
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 587 Tm (Objective) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 569 Tm (Configure ticket-based authentication in an isolated lab and verify SSH access using) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 556 Tm (Kerberos service tickets.) Tj ET
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 529 Tm (Environment) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 511 Tm (Ubuntu containers on a dedicated Docker bridge network hosted a Key Distribution Center) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 498 Tm (\(KDC\), SSH service and client. The instructor-provided environment is summarized rather than) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 485 Tm (redistributed.) Tj ET
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 458 Tm (Identity and trust) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 440 Tm (Created a user principal and host service principal, configured the server keytab and) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 427 Tm (obtained a ticket-granting ticket \(TGT\). The initial hostname mismatch was resolved by) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 414 Tm (configuring the client to request the correct service identity.) Tj ET
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 387 Tm (Authentication result) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 369 Tm (SSH reported successful authentication using GSSAPI. A remote identity check returned the) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 356 Tm (expected test user and the credential cache listed both a TGT and host service ticket.) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 343 Tm (Removing cached tickets caused a separate ordinary SSH test to prompt for a password.) Tj ET
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 316 Tm (Ticket policy results) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 298 Tm (Renewing a one-hour TGT extended its expiry by 29 seconds while the original seven-day) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 285 Tm (renewal deadline stayed unchanged. The administrator then changed the maximum ticket) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 272 Tm (lifetime from 10 hours to 1 hour and the renewable lifetime from 7 days to 1 day. A) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 259 Tm (subsequent seven-day request was capped at one day.) Tj ET
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 232 Tm (Security takeaways) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 214 Tm (Protect keytabs and credential caches, synchronize clocks, require pre-authentication and) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 201 Tm (enforce suitable ticket lifetimes. KDC availability affects acquisition of new tickets.) Tj ET
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 174 Tm (Evidence and limitations) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 156 Tm (Original report: page 6 \(successful SSH authentication\), pages 8-10 \(renewal and policy\),) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 143 Tm (page 11 \(discussion\). The optional port-88 capture contained zero packets; no packet-level) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 130 Tm (Kerberos exchange was verified. Original screenshots, personal identifiers and) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 117 Tm (instructor-provided configuration are omitted.) Tj ET
+0.15 0.19 0.23 rg BT /F1 8 Tf 1 0 0 1 42 32 Tm (Public summary - source report retained privately) Tj ET
+0.15 0.19 0.23 rg BT /F1 9 Tf 1 0 0 1 556 32 Tm (1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 957 >>
+stream
+0.05 0.19 0.24 rg 0 758 612 34 re f
+1 1 1 rg BT /F2 10 Tf 1 0 0 1 42 771 Tm (NETWORK SECURITY LABS  /  CSEC3310) Tj ET
+0.10 0.40 0.46 rg BT /F2 9 Tf 1 0 0 1 42 733 Tm (PUBLIC PORTFOLIO REPORT) Tj ET
+0.15 0.19 0.23 rg BT /F2 22 Tf 1 0 0 1 42 709 Tm (Lab 05) Tj ET
+0.15 0.19 0.23 rg BT /F2 17 Tf 1 0 0 1 42 684 Tm (Kerberos Authentication and Ticket-Based SSH) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 660 Tm (Birzeit University | Authorized academic lab) Tj ET
+0.10 0.40 0.46 RG 42 646 m 570 646 l S
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 627 Tm (Reference) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 609 Tm (IETF RFC 4120, The Kerberos Network Authentication Service \(V5\),) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 596 Tm (https://www.rfc-editor.org/rfc/rfc4120.) Tj ET
+0.15 0.19 0.23 rg BT /F1 8 Tf 1 0 0 1 42 32 Tm (Public summary - source report retained privately) Tj ET
+0.15 0.19 0.23 rg BT /F1 9 Tf 1 0 0 1 556 32 Tm (2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+0000004627 00000 n 
+0000004763 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+5770
+%%EOF

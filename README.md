@@ -1,26 +1,20 @@
 # Network Security Labs
 
-Hands-on network security experiments completed as part of the Cybersecurity program at Birzeit University (CSEC3310).
-
-**Focus:** Network security · Authentication · Cryptography · Traffic analysis
+Hands-on cybersecurity experiments completed at Birzeit University (CSEC3310), documented as public portfolio case studies.
 
 ## Lab portfolio
 
-| Lab | Topic | Technologies |
-| --- | --- | --- |
-| 04 | [ARP Poisoning & MITM](Experiment-04-ARP-MITM/) | Linux, Docker, Python, Scapy |
-| 05 | [Kerberos Authentication](Experiment-05-Kerberos/) | Kerberos, SSH, GSSAPI, Docker |
-| 06 | [X.509, PKI & TLS](Experiment-06-X509-PKI-TLS/) | OpenSSL, PKI, TLS |
+| Lab | Case study | Public report | Focus |
+| --- | --- | --- | --- |
+| 04 | [ARP Poisoning & MITM](Experiment-04-ARP-MITM/) | [PDF](Experiment-04-ARP-MITM/Public-Lab-Report.pdf) | ARP analysis and network defense |
+| 05 | [Kerberos Authentication](Experiment-05-Kerberos/) | [PDF](Experiment-05-Kerberos/Public-Lab-Report.pdf) | Ticket-based SSH, authentication policy |
+| 06 | [X.509, PKI & TLS](Experiment-06-X509-PKI-TLS/) | [PDF](Experiment-06-X509-PKI-TLS/Public-Lab-Report.pdf) | Certificate trust, digital signatures, TLS |
 
 ## Skills demonstrated
 
-- Network protocol analysis and security troubleshooting
-- Linux administration and containerized lab environments
-- Ticket-based authentication and access control
-- Digital certificates and cryptographic trust
+Linux administration · Docker · Python/Scapy · Wireshark · Kerberos · OpenSSH · OpenSSL · Network security analysis
 
-## Scope and documentation
+## Publication scope
 
-All experiments were conducted in isolated, authorized educational environments. Each lab has its own overview. Full reports and supporting evidence are pending publication review.
+These public reports are concise case studies derived from the original academic reports, not complete copies. They preserve documented observations and limitations while omitting personal identifiers, original screenshots, credential material and instructor-provided files. All testing was conducted in isolated, authorized educational lab environments.
 
-Course-provided materials remain subject to their original permissions.

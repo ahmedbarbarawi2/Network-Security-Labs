@@ -1,8 +1,10 @@
-# Local credentials and generated secrets
+# Local secrets and generated files
 .env
 .env.*
 !.env.example
 *.key
+*.key.pem
+*.pem
 *.keytab
 *.p12
 *.pfx

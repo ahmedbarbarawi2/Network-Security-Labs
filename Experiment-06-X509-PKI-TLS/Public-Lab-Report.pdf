@@ -1,0 +1,98 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [5 0 R 7 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4382 >>
+stream
+0.05 0.19 0.24 rg 0 758 612 34 re f
+1 1 1 rg BT /F2 10 Tf 1 0 0 1 42 771 Tm (NETWORK SECURITY LABS  /  CSEC3310) Tj ET
+0.10 0.40 0.46 rg BT /F2 9 Tf 1 0 0 1 42 733 Tm (PUBLIC PORTFOLIO REPORT) Tj ET
+0.15 0.19 0.23 rg BT /F2 22 Tf 1 0 0 1 42 709 Tm (Lab 06) Tj ET
+0.15 0.19 0.23 rg BT /F2 17 Tf 1 0 0 1 42 684 Tm (X.509, Public Key Infrastructure and TLS) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 660 Tm (Birzeit University | Authorized academic lab) Tj ET
+0.10 0.40 0.46 RG 42 646 m 570 646 l S
+0.10 0.40 0.46 rg BT /F2 9 Tf 1 0 0 1 42 627 Tm (TOOLS) Tj ET
+0.15 0.19 0.23 rg BT /F1 9 Tf 1 0 0 1 42 612 Tm (Docker | OpenSSL | RSA | S/MIME | tcpdump | Wireshark) Tj ET
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 587 Tm (Objective) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 569 Tm (Establish a minimal certificate hierarchy and demonstrate certificate-based trust, message) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 556 Tm (integrity, confidentiality and TLS handshake inspection.) Tj ET
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 529 Tm (Environment) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 511 Tm (Three isolated Docker containers represented a root CA, TLS server and client. The root CA) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 498 Tm (used an encrypted 4096-bit RSA key; the server generated a 2048-bit RSA key and certificate) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 485 Tm (signing request.) Tj ET
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 458 Tm (Certificate lifecycle) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 440 Tm (The root CA generated a self-signed certificate and issued the server certificate using) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 427 Tm (SHA-256, with 825 days of validity. OpenSSL successfully verified the certificate chain) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 414 Tm (against the lab CA. Private keys were kept separate from public certificates.) Tj ET
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 387 Tm (Signing and encryption) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 369 Tm (A signed test message was verified successfully. Changing one word caused signature) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 356 Tm (verification to fail. The client encrypted a reply using the server certificate and the) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 343 Tm (server successfully decrypted it using its private key.) Tj ET
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 316 Tm (TLS evidence) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 298 Tm (A TLS 1.2 test session was captured for certificate inspection; tcpdump recorded 21 packets.) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 285 Tm (OpenSSL reported certificate-chain verification success. Wireshark displayed the Client) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 272 Tm (Hello and server handshake messages, including the X.509 certificate and SHA-256/RSA) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 259 Tm (signature algorithm. Chain validation was demonstrated; hostname verification was not) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 246 Tm (separately established.) Tj ET
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 219 Tm (Security takeaways) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 201 Tm (Protect CA and server private keys, validate certificate chains and service identities, and) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 188 Tm (distinguish encryption from authentication. TLS 1.2 was used for the educational capture) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 175 Tm (rather than as a production recommendation.) Tj ET
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 148 Tm (Evidence and limitations) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 130 Tm (Original report: pages 6-7 \(certificate verification\), page 11 \(tamper test\), pages 13-18) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 117 Tm (\(TLS analysis\). Part C was excluded by the instructor, and optional mutual TLS was not) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 104 Tm (attempted. The public edition omits screenshots, personal identifiers and sensitive key) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 91 Tm (material.) Tj ET
+0.15 0.19 0.23 rg BT /F1 8 Tf 1 0 0 1 42 32 Tm (Public summary - source report retained privately) Tj ET
+0.15 0.19 0.23 rg BT /F1 9 Tf 1 0 0 1 556 32 Tm (1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 950 >>
+stream
+0.05 0.19 0.24 rg 0 758 612 34 re f
+1 1 1 rg BT /F2 10 Tf 1 0 0 1 42 771 Tm (NETWORK SECURITY LABS  /  CSEC3310) Tj ET
+0.10 0.40 0.46 rg BT /F2 9 Tf 1 0 0 1 42 733 Tm (PUBLIC PORTFOLIO REPORT) Tj ET
+0.15 0.19 0.23 rg BT /F2 22 Tf 1 0 0 1 42 709 Tm (Lab 06) Tj ET
+0.15 0.19 0.23 rg BT /F2 17 Tf 1 0 0 1 42 684 Tm (X.509, Public Key Infrastructure and TLS) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 660 Tm (Birzeit University | Authorized academic lab) Tj ET
+0.10 0.40 0.46 RG 42 646 m 570 646 l S
+0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 627 Tm (Reference) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 609 Tm (Original CSEC3310 Experiment 6 lab report. OpenSSL and Wireshark were the tools used in the) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 596 Tm (experiment.) Tj ET
+0.15 0.19 0.23 rg BT /F1 8 Tf 1 0 0 1 42 32 Tm (Public summary - source report retained privately) Tj ET
+0.15 0.19 0.23 rg BT /F1 9 Tf 1 0 0 1 556 32 Tm (2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+0000004835 00000 n 
+0000004971 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+5971
+%%EOF
