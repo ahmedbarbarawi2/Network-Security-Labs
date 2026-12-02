@@ -18,11 +18,11 @@ endobj
 << /Length 4041 >>
 stream
 0.05 0.19 0.24 rg 0 758 612 34 re f
-1 1 1 rg BT /F2 10 Tf 1 0 0 1 42 771 Tm (NETWORK SECURITY LABS  /  CSEC3310) Tj ET
+1 1 1 rg BT /F2 10 Tf 1 0 0 1 42 771 Tm (NETWORK SECURITY LABS  /  LAB NOTE) Tj ET
 0.10 0.40 0.46 rg BT /F2 9 Tf 1 0 0 1 42 733 Tm (PUBLIC PORTFOLIO REPORT) Tj ET
 0.15 0.19 0.23 rg BT /F2 22 Tf 1 0 0 1 42 709 Tm (Lab 04) Tj ET
 0.15 0.19 0.23 rg BT /F2 17 Tf 1 0 0 1 42 684 Tm (ARP Poisoning and Man-in-the-Middle) Tj ET
-0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 660 Tm (Birzeit University | Authorized academic lab) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 660 Tm (Educational lab    | Authorized academic lab) Tj ET
 0.10 0.40 0.46 RG 42 646 m 570 646 l S
 0.10 0.40 0.46 rg BT /F2 9 Tf 1 0 0 1 42 627 Tm (TOOLS) Tj ET
 0.15 0.19 0.23 rg BT /F1 9 Tf 1 0 0 1 42 612 Tm (Docker Desktop | Ubuntu 22.04 | Python | Scapy | Wireshark) Tj ET
@@ -64,11 +64,11 @@ endobj
 << /Length 1011 >>
 stream
 0.05 0.19 0.24 rg 0 758 612 34 re f
-1 1 1 rg BT /F2 10 Tf 1 0 0 1 42 771 Tm (NETWORK SECURITY LABS  /  CSEC3310) Tj ET
+1 1 1 rg BT /F2 10 Tf 1 0 0 1 42 771 Tm (NETWORK SECURITY LABS  /  LAB NOTE) Tj ET
 0.10 0.40 0.46 rg BT /F2 9 Tf 1 0 0 1 42 733 Tm (PUBLIC PORTFOLIO REPORT) Tj ET
 0.15 0.19 0.23 rg BT /F2 22 Tf 1 0 0 1 42 709 Tm (Lab 04) Tj ET
 0.15 0.19 0.23 rg BT /F2 17 Tf 1 0 0 1 42 684 Tm (ARP Poisoning and Man-in-the-Middle) Tj ET
-0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 660 Tm (Birzeit University | Authorized academic lab) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 660 Tm (Educational lab    | Authorized academic lab) Tj ET
 0.10 0.40 0.46 RG 42 646 m 570 646 l S
 0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 627 Tm (Reference) Tj ET
 0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 609 Tm (Wenliang Du, Computer & Internet Security: A Hands-on Approach, 2nd ed., chapter 15;) Tj ET

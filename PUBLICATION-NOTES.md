@@ -1,6 +1,6 @@
 # Publication and reproducibility notes
 
-The three source reports are the student's CSEC3310 Experiments 4, 5 and 6. Public documentation is rewritten from the reported procedures and results. Page references refer to the original private academic submissions, not the two-page PDF summaries.
+The three source reports are the student's Experiments 4, 5 and 6. Public documentation is rewritten from the reported procedures and results. Page references refer to the original private academic submissions, not the two-page PDF summaries.
 
 ## Evidence handling
 
@@ -17,3 +17,7 @@ The new Compose examples and Kerberos configuration are independently written fr
 The original source reports and third-party educational materials are not licensed for redistribution by this repository. No open-source license is asserted on behalf of the author or instructor.
 
 All tests must be performed in a private, authorized lab. Do not publish credentials or host ports.
+
+## Privacy update
+
+Institution name, course identifier and institution-linked example hostnames are removed from the current public documentation and PDF summaries. PKI hostnames use the reserved example.test namespace. Historical commits remain unchanged.

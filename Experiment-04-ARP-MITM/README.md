@@ -113,4 +113,4 @@ The included [offline analysis script](analysis/check_arp.py) is an optional new
 
 [Observed results CSV](results/observations.csv) · [Public PDF summary](Public-Lab-Report.pdf)
 
-Source: original CSEC3310 Experiment 4 report, pp. 2–31. Background references cited in that report include Wenliang Du's Computer & Internet Security and the [Scapy documentation](https://scapy.readthedocs.io/).
+Source: original Experiment 4 report, pp. 2–31. Background references cited in that report include Wenliang Du's Computer & Internet Security and the [Scapy documentation](https://scapy.readthedocs.io/).

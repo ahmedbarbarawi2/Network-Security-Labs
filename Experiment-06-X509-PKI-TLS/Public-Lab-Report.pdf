@@ -18,11 +18,11 @@ endobj
 << /Length 4382 >>
 stream
 0.05 0.19 0.24 rg 0 758 612 34 re f
-1 1 1 rg BT /F2 10 Tf 1 0 0 1 42 771 Tm (NETWORK SECURITY LABS  /  CSEC3310) Tj ET
+1 1 1 rg BT /F2 10 Tf 1 0 0 1 42 771 Tm (NETWORK SECURITY LABS  /  LAB NOTE) Tj ET
 0.10 0.40 0.46 rg BT /F2 9 Tf 1 0 0 1 42 733 Tm (PUBLIC PORTFOLIO REPORT) Tj ET
 0.15 0.19 0.23 rg BT /F2 22 Tf 1 0 0 1 42 709 Tm (Lab 06) Tj ET
 0.15 0.19 0.23 rg BT /F2 17 Tf 1 0 0 1 42 684 Tm (X.509, Public Key Infrastructure and TLS) Tj ET
-0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 660 Tm (Birzeit University | Authorized academic lab) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 660 Tm (Educational lab    | Authorized academic lab) Tj ET
 0.10 0.40 0.46 RG 42 646 m 570 646 l S
 0.10 0.40 0.46 rg BT /F2 9 Tf 1 0 0 1 42 627 Tm (TOOLS) Tj ET
 0.15 0.19 0.23 rg BT /F1 9 Tf 1 0 0 1 42 612 Tm (Docker | OpenSSL | RSA | S/MIME | tcpdump | Wireshark) Tj ET
@@ -67,14 +67,14 @@ endobj
 << /Length 950 >>
 stream
 0.05 0.19 0.24 rg 0 758 612 34 re f
-1 1 1 rg BT /F2 10 Tf 1 0 0 1 42 771 Tm (NETWORK SECURITY LABS  /  CSEC3310) Tj ET
+1 1 1 rg BT /F2 10 Tf 1 0 0 1 42 771 Tm (NETWORK SECURITY LABS  /  LAB NOTE) Tj ET
 0.10 0.40 0.46 rg BT /F2 9 Tf 1 0 0 1 42 733 Tm (PUBLIC PORTFOLIO REPORT) Tj ET
 0.15 0.19 0.23 rg BT /F2 22 Tf 1 0 0 1 42 709 Tm (Lab 06) Tj ET
 0.15 0.19 0.23 rg BT /F2 17 Tf 1 0 0 1 42 684 Tm (X.509, Public Key Infrastructure and TLS) Tj ET
-0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 660 Tm (Birzeit University | Authorized academic lab) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 660 Tm (Educational lab    | Authorized academic lab) Tj ET
 0.10 0.40 0.46 RG 42 646 m 570 646 l S
 0.10 0.40 0.46 rg BT /F2 12 Tf 1 0 0 1 42 627 Tm (Reference) Tj ET
-0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 609 Tm (Original CSEC3310 Experiment 6 lab report. OpenSSL and Wireshark were the tools used in the) Tj ET
+0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 609 Tm (Original LAB NOTE Experiment 6 lab report. OpenSSL and Wireshark were the tools used in the) Tj ET
 0.15 0.19 0.23 rg BT /F1 10 Tf 1 0 0 1 42 596 Tm (experiment.) Tj ET
 0.15 0.19 0.23 rg BT /F1 8 Tf 1 0 0 1 42 32 Tm (Public summary - source report retained privately) Tj ET
 0.15 0.19 0.23 rg BT /F1 9 Tf 1 0 0 1 556 32 Tm (2) Tj ET

@@ -1,6 +1,6 @@
 # Network Security Labs
 
-Practical network security portfolio | Birzeit University · CSEC3310
+Practical network security portfolio | Independent educational lab portfolio
 
 This repository documents three hands-on experiments: the original lab environments, procedures, commands, observed results, troubleshooting and defensive lessons. Each lab can be read directly on GitHub without opening a PDF.
 

@@ -2,7 +2,7 @@
 services:
   ca:
     image: ubuntu:22.04
-    hostname: ca.bzu.lab
+    hostname: ca.example.test
     command: ["sleep", "infinity"]
     volumes:
       - ./shared:/shared
@@ -10,10 +10,10 @@ services:
       labnet:
         ipv4_address: 192.168.56.12
         aliases:
-          - ca.bzu.lab
+          - ca.example.test
   server1:
     image: ubuntu:22.04
-    hostname: server1.bzu.lab
+    hostname: server1.example.test
     command: ["sleep", "infinity"]
     volumes:
       - ./shared:/shared
@@ -21,10 +21,10 @@ services:
       labnet:
         ipv4_address: 192.168.56.10
         aliases:
-          - server1.bzu.lab
+          - server1.example.test
   client1:
     image: ubuntu:22.04
-    hostname: client1.bzu.lab
+    hostname: client1.example.test
     command: ["sleep", "infinity"]
     volumes:
       - ./shared:/shared
@@ -32,7 +32,7 @@ services:
       labnet:
         ipv4_address: 192.168.56.11
         aliases:
-          - client1.bzu.lab
+          - client1.example.test
 networks:
   labnet:
     driver: bridge

@@ -8,14 +8,16 @@
 
 ```mermaid
 flowchart TD
-  CA["Root CA · ca.bzu.lab<br/>192.168.56.12"]
-  S["Server1 · server1.bzu.lab<br/>192.168.56.10"]
-  C["Client1 · client1.bzu.lab<br/>192.168.56.11"]
+  CA["Root CA · ca.example.test<br/>192.168.56.12"]
+  S["Server1 · server1.example.test<br/>192.168.56.10"]
+  C["Client1 · client1.example.test<br/>192.168.56.11"]
   S -->|"Certificate signing request"| CA
   CA -->|"Signed server certificate"| S
   CA -->|"Trusted root certificate"| C
   S <-->|"Signed messages / TLS"| C
 ```
+
+Hostnames in this public guide have been anonymized consistently; the original results remain unchanged.
 
 The original environment contained three containers based on a SEED Ubuntu image with a shared directory. The public [Compose example](docker-compose.yml) is independently written and uses Ubuntu 22.04; it has not been rerun. No service ports are published. Commands below follow the reported procedure.
 
@@ -42,7 +44,7 @@ openssl genrsa -aes256 -out ~/pki-lab/private/ca.key.pem 4096
 openssl req -x509 -new -key ~/pki-lab/private/ca.key.pem -sha256 -days 3650 -out ~/pki-lab/certs/ca.cert.pem
 ```
 
-Use Common Name ca.bzu.lab when prompted and choose a new lab passphrase.
+Use Common Name ca.example.test when prompted and choose a new lab passphrase.
 
 ### A2. Server key and certificate signing request (on Server1)
 
@@ -54,7 +56,7 @@ openssl req -new -key ~/pki-lab/private/server1.key.pem -out ~/pki-lab/csr/serve
 cp ~/pki-lab/csr/server1.csr.pem /shared/
 ```
 
-Use Common Name server1.bzu.lab.
+Use Common Name server1.example.test.
 
 ### A3. Sign and verify (on CA)
 
@@ -73,7 +75,7 @@ openssl verify -CAfile ~/pki-lab/certs/ca.cert.pem ~/pki-lab/certs/server1.cert.
 openssl x509 -in ~/pki-lab/certs/server1.cert.pem -text -noout
 ```
 
-Observed issuer CN: ca.bzu.lab; subject CN: server1.bzu.lab; signature algorithm: sha256WithRSAEncryption; public key: RSA 2048-bit.
+Reported issuer CN (anonymized): ca.example.test; subject CN (anonymized): server1.example.test; signature algorithm: sha256WithRSAEncryption; public key: RSA 2048-bit.
 
 On Client1:
 
@@ -145,7 +147,7 @@ tcpdump -i eth0 -w /shared/tls.pcap tcp port 8443
 On Client1 (second terminal):
 
 ```bash
-openssl s_client -connect server1.bzu.lab:8443 -CAfile ~/ca.cert.pem -tls1_2
+openssl s_client -connect server1.example.test:8443 -CAfile ~/ca.cert.pem -tls1_2
 ```
 
 Stop the capture after the test, open the resulting file locally in Wireshark, and use filter:
