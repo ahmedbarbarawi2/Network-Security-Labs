@@ -1,14 +1,18 @@
 # Network Security Labs
 
-I completed these four network security experiments in Docker. For the packet-analysis exercises, I captured traffic on the lab containers with `tcpdump`, then opened the resulting `.pcap` files in Wireshark on the Windows host.
+I ran these four experiments in Docker. For packet analysis, I captured traffic inside the lab containers with `tcpdump` and opened the capture files in Wireshark on Windows.
 
-| Experiment | What I tested | Report |
+| Lab | Experiment and findings | Report |
 | --- | --- | --- |
-| 04 · ARP and Telnet | Compared ARP cache behavior across three Docker hosts and examined duplicate address warnings and packet loss. | [Results and screenshots](Experiment-04-ARP-MITM/README.md) · [PDF summary](Experiment-04-ARP-MITM/Public-Lab-Report.pdf) |
-| 05 · Kerberos and SSH | Obtained a ticket, authenticated to SSH with GSSAPI, and tested ticket renewal and expiration. | [Full report · 13 pages](Experiment-05-Kerberos/Kerberos_Lab_Report.pdf) |
-| 06 · X.509 and PKI | Built a certificate chain, verified a signed message, detected tampering, decrypted a reply, and inspected the TLS 1.2 certificate exchange in Wireshark. | [Full report · 19 pages](Experiment-06-X509-PKI-TLS/Lab6_X509_PKI_Report.pdf) |
-| 07 · TLS server and client | Configured OpenSSL and Apache HTTPS, tested certificate trust with curl, and compared TLS 1.2 and 1.3 handshakes in Wireshark. | [Full report · 24 pages](Experiment-07-TLS-Docker/Experiment_07_TLS_Report.pdf) |
+| 04 | [ARP and Telnet](Experiment-04-ARP-MITM/README.md) · Compared six ARP cache scenarios and observed packet loss and changes to Telnet input. | [PDF summary](Experiment-04-ARP-MITM/Public-Lab-Report.pdf) |
+| 05 | [Kerberos and SSH](Experiment-05-Kerberos/README.md) · Verified ticket-based SSH login, renewed a ticket and measured the effect of a shorter renewal policy. | [Full report · 13 pages](Experiment-05-Kerberos/Kerberos_Lab_Report.pdf) |
+| 06 | [X.509 and PKI](Experiment-06-X509-PKI-TLS/README.md) · Issued a server certificate, detected a modified message through signature verification and inspected a TLS 1.2 certificate exchange. | [Full report · 19 pages](Experiment-06-X509-PKI-TLS/Lab6_X509_PKI_Report.pdf) |
+| 07 | TLS server and client · Configured Apache HTTPS, tested certificate trust with curl and compared TLS 1.2 and TLS 1.3 in Wireshark. | [Full report · 24 pages](Experiment-07-TLS-Docker/Experiment_07_TLS_Report.pdf) |
 
-In Experiment 06, the client captured the handshake on port 8443 in `tls.pcap`. Experiment 07 used separate HTTPS captures on port 443, `https12.pcap` and `https13.pcap`. Comparing them shows where the server certificate is visible in TLS 1.2 and where handshake encryption begins in TLS 1.3.
+## Packet captures
 
-[Publication notes](PUBLICATION-NOTES.md)
+Experiment 06 used `tls.pcap` to inspect the certificate exchange on port 8443. Experiment 07 used `https12.pcap` and `https13.pcap` on port 443 to compare handshake visibility. The reports contain the Wireshark screenshots. In Experiment 05 the optional capture recorded zero packets; the SSH trace and ticket cache document the successful login.
+
+## Docker configurations
+
+The full reports document the original runs, with sensitive values redacted. The separate `docker-compose.example.yml` files are later examples based on the lab topologies. They have not been independently run. For the original Kerberos Compose configuration, see pages 12–13 of the [Kerberos report](Experiment-05-Kerberos/Kerberos_Lab_Report.pdf).

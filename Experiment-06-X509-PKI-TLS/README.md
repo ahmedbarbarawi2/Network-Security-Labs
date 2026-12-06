@@ -21,11 +21,11 @@ flowchart TD
 
 Hostnames in this public guide have been anonymized consistently; the original results remain unchanged.
 
-The original environment contained three containers based on a SEED Ubuntu image with a shared directory. The public [Compose example](docker-compose.yml) is independently written and uses Ubuntu 22.04; it has not been rerun. No service ports are published. Commands below follow the reported procedure.
+The original environment contained three containers based on a SEED Ubuntu image with a shared directory. The public [Compose example](docker-compose.example.yml) is independently written and uses Ubuntu 22.04; it has not been rerun. No service ports are published. Commands below follow the reported procedure.
 
 ```bash
-docker compose up -d
-docker compose exec ca bash
+docker compose -f docker-compose.example.yml up -d
+docker compose -f docker-compose.example.yml exec ca bash
 # Repeat package installation on server1 and client1:
 apt-get update
 apt-get install -y openssl ca-certificates
@@ -184,6 +184,6 @@ Original observations: 21 packets; OpenSSL verify return code 0; the server hand
 
 Chain verification does not independently establish hostname verification. The original command did not explicitly enforce hostname matching or abort on verification error. For production, use appropriate certificate extensions (including SAN), explicit service-identity checks, current TLS configuration and protected private keys. Optional mutual TLS was not attempted in the original report.
 
-[Observed results CSV](results/observations.csv) · [Public PDF summary](Public-Lab-Report.pdf)
+[Observed results CSV](results/observations.csv)
 
 Source: original Experiment 6 report, pp. 2–19. The diagrams are newly written explanatory representations of the documented lab.

@@ -30,15 +30,15 @@ flowchart LR
 | Client | Ubuntu container |
 | Host service principal | host/kerberos.netsec.net@NETSECLAB |
 
-A second client existed but was not used in the login verification. For privacy and reuse, the example commands use the placeholder account labuser rather than the original personal account. The [Compose file](docker-compose.yml) and [Kerberos config](config/krb5.conf) are independently written examples based on the reported topology, not copies of course files.
+A second client existed but was not used in the login verification. For privacy and reuse, the example commands use the placeholder account labuser rather than the original personal account. The [Compose file](docker-compose.example.yml) and [Kerberos config](config/krb5.conf) are independently written examples based on the reported topology, not copies of course files.
 
 ## 2. Start the example lab
 
 These setup commands are a public adaptation to help reproduce the workflow. They have not been executed during this publication update. Use a private Docker environment, no published ports, and new test passwords.
 
 ```bash
-docker compose up -d
-docker compose exec kdc bash
+docker compose -f docker-compose.example.yml up -d
+docker compose -f docker-compose.example.yml exec kdc bash
 # On KDC
 apt-get update
 apt-get install -y krb5-kdc krb5-admin-server openssh-server
@@ -54,7 +54,7 @@ service krb5-admin-server restart
 On the client:
 
 ```bash
-docker compose exec client bash
+docker compose -f docker-compose.example.yml exec client bash
 apt-get update
 apt-get install -y krb5-user openssh-client
 cp /lab/krb5.conf /etc/krb5.conf
@@ -178,6 +178,6 @@ Repeat the seven-day renewal request on the client. The original report observed
 
 Protect keytabs and caches, use appropriate principal policies and synchronize clocks.
 
-[Observed results CSV](results/observations.csv) · [Public PDF summary](Public-Lab-Report.pdf)
+[Observed results CSV](results/observations.csv)
 
-Source: original Experiment 5 report, pp. 2–11. The original instructor Compose file (appendix) is not redistributed. Reference: [RFC 4120](https://www.rfc-editor.org/rfc/rfc4120).
+Source: original Experiment 5 report, pp. 2–11. Pages 12–13 of the full report show the original three-container Compose configuration. The separate example uses the KDC and one client. Reference: [RFC 4120](https://www.rfc-editor.org/rfc/rfc4120).

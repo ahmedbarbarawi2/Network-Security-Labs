@@ -23,11 +23,11 @@ The original lab used Ubuntu 22.04 containers. MAC addresses changed when the co
 
 ## 2. Prepare an observation environment
 
-The [Compose example](docker-compose.yml) is a newly written starting point, not the instructor's original file. No attack automation is included. It has no published ports.
+The [Compose example](docker-compose.example.yml) is a newly written starting point, not the instructor's original file. No attack automation is included. It has no published ports.
 
 ```bash
-docker compose up -d
-docker compose exec hosta bash
+docker compose -f docker-compose.example.yml up -d
+docker compose -f docker-compose.example.yml exec hosta bash
 # Inside Host A
 apt-get update
 apt-get install -y iproute2 iputils-ping net-tools
@@ -100,7 +100,7 @@ arp
 
 Compare claimed sender IP/MAC mappings with the known baseline. Investigate repeated conflicting mappings and duplicate-IP warnings; legitimate failover or configuration changes can also cause changes. The original Wireshark evidence (p. 30, Figure 35) showed repeated conflicting ARP announcements and duplicate-address warnings.
 
-The included [offline analysis script](analysis/check_arp.py) is an optional new exercise that analyzes a local packet capture without transmitting packets or reading application payloads. It was not part of the original submission.
+The included [offline analysis script](analysis/check_arp.py) is an optional new exercise that analyzes a local packet capture without transmitting packets or reading application payloads. It was not part of the original submission. With Scapy installed, run `python analysis/check_arp.py path/to/capture.pcap` from this lab folder using your own capture.
 
 ## 6. Defensive takeaways
 
