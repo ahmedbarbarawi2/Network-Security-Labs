@@ -1,5 +1,7 @@
 # Lab 05 — Kerberos Authentication & Ticket-Based SSH
 
+[Full Docker lab report (PDF)](Kerberos_Lab_Report.pdf)
+
 **Objective:** Authenticate an SSH user through Kerberos rather than entering a separate SSH password during ticket-based access.
 
 **Tools:** Docker, Ubuntu 22.04, MIT Kerberos, OpenSSH, GSSAPI.

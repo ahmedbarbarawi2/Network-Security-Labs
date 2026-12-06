@@ -1,5 +1,7 @@
 # Lab 06 — X.509, PKI & TLS
 
+[Full Docker lab report (PDF)](Lab6_X509_PKI_Report.pdf)
+
 **Objective:** Build a minimal certificate hierarchy and demonstrate digital signatures, message encryption and TLS certificate exchange.
 
 **Tools:** Docker, OpenSSL, RSA, S/MIME, tcpdump, Wireshark.

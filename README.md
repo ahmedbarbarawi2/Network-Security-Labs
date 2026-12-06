@@ -1,29 +1,14 @@
 # Network Security Labs
 
-Practical network security portfolio | Independent educational lab portfolio
+I completed these four network security experiments in Docker. For the packet-analysis exercises, I captured traffic on the lab containers with `tcpdump`, then opened the resulting `.pcap` files in Wireshark on the Windows host.
 
-This repository documents three hands-on experiments: the original lab environments, procedures, commands, observed results, troubleshooting and defensive lessons. Each lab can be read directly on GitHub without opening a PDF.
+| Experiment | What I tested | Report |
+| --- | --- | --- |
+| 04 · ARP and Telnet | Compared ARP cache behavior across three Docker hosts and examined duplicate address warnings and packet loss. | [Results and screenshots](Experiment-04-ARP-MITM/README.md) · [PDF summary](Experiment-04-ARP-MITM/Public-Lab-Report.pdf) |
+| 05 · Kerberos and SSH | Obtained a ticket, authenticated to SSH with GSSAPI, and tested ticket renewal and expiration. | [Full report · 13 pages](Experiment-05-Kerberos/Kerberos_Lab_Report.pdf) |
+| 06 · X.509 and PKI | Built a certificate chain, verified a signed message, detected tampering, decrypted a reply, and inspected the TLS 1.2 certificate exchange in Wireshark. | [Full report · 19 pages](Experiment-06-X509-PKI-TLS/Lab6_X509_PKI_Report.pdf) |
+| 07 · TLS server and client | Configured OpenSSL and Apache HTTPS, tested certificate trust with curl, and compared TLS 1.2 and 1.3 handshakes in Wireshark. | [Full report · 24 pages](Experiment-07-TLS-Docker/Experiment_07_TLS_Report.pdf) |
 
-## Experiments
+In Experiment 06, the client captured the handshake on port 8443 in `tls.pcap`. Experiment 07 used separate HTTPS captures on port 443, `https12.pcap` and `https13.pcap`. Comparing them shows where the server certificate is visible in TLS 1.2 and where handshake encryption begins in TLS 1.3.
 
-| Lab | Practical guide | Evidence | PDF summary |
-|---|---|---|---|
-| 04 | [ARP poisoning and MITM](Experiment-04-ARP-MITM/README.md) | [Packet-loss screenshot](Experiment-04-ARP-MITM/screenshots/packet-loss.png) | [PDF](Experiment-04-ARP-MITM/Public-Lab-Report.pdf) |
-| 05 | [Kerberos authentication and SSH](Experiment-05-Kerberos/README.md) | [GSSAPI authentication screenshot](Experiment-05-Kerberos/screenshots/gssapi-success.png) | [PDF](Experiment-05-Kerberos/Public-Lab-Report.pdf) |
-| 06 | [X.509, PKI and TLS](Experiment-06-X509-PKI-TLS/README.md) | [Signature verification screenshot](Experiment-06-X509-PKI-TLS/screenshots/signature-verification.png) | [PDF](Experiment-06-X509-PKI-TLS/Public-Lab-Report.pdf) |
-
-## What each lab demonstrates
-
-- **ARP:** compare cache behavior, inspect the impact of interception and analyze network-defense indicators.
-- **Kerberos:** establish ticket-based identity, troubleshoot service principals, authenticate to SSH and evaluate ticket policy.
-- **PKI:** build a certificate chain, verify message integrity, encrypt a reply and inspect a TLS handshake.
-
-## How to use this repository
-
-Start with a lab README. Each guide distinguishes reported observations from newly written example setup files and suggested exercises. The Compose files are independently written public examples; the original instructor files are not redistributed. These examples have not been rerun as part of the publication update.
-
-## Scope and privacy
-
-All original tests were performed in authorized educational Docker environments. The public guides include selected original screenshot crops, not complete desktop screenshots. No student numbers, passwords, private keys, ticket caches or raw traffic captures are published. The ARP lab includes defensive inspection and documented observations rather than reusable interception scripts. Do not expose these environments publicly.
-
-Original academic reports remain private. See [publication notes](PUBLICATION-NOTES.md).
+[Publication notes](PUBLICATION-NOTES.md)
