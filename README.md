@@ -1,6 +1,6 @@
 # Network Security Labs
 
-I ran these four experiments in Docker. For packet analysis, I captured traffic inside the lab containers with `tcpdump` and opened the capture files in Wireshark on Windows.
+Experiments 04–07 were performed in Docker. For packet analysis, I captured traffic inside the lab containers with `tcpdump` and opened the capture files in Wireshark on Windows. Experiment 08 was performed in Cisco Packet Tracer using its built-in sniffer.
 
 | Lab | Experiment and findings | Report |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ I ran these four experiments in Docker. For packet analysis, I captured traffic 
 | 05 | [Kerberos and SSH](Experiment-05-Kerberos/README.md) · Verified ticket-based SSH login, renewed a ticket and measured the effect of a shorter renewal policy. | [Full report · 13 pages](Experiment-05-Kerberos/Kerberos_Lab_Report.pdf) |
 | 06 | [X.509 and PKI](Experiment-06-X509-PKI-TLS/README.md) · Issued a server certificate, detected a modified message through signature verification and inspected a TLS 1.2 certificate exchange. | [Full report · 19 pages](Experiment-06-X509-PKI-TLS/Lab6_X509_PKI_Report.pdf) |
 | 07 | TLS server and client · Configured Apache HTTPS, tested certificate trust with curl and compared TLS 1.2 and TLS 1.3 in Wireshark. | [Full report · 24 pages](Experiment-07-TLS-Docker/Experiment_07_TLS_Report.pdf) |
+| 08 | [WPA2-Enterprise and RADIUS](Experiment-08-WPA2-Enterprise-RADIUS/README.md) · Configured centralized wireless authentication, verified client connectivity and inspected RADIUS traffic. | [Lab documentation](Experiment-08-WPA2-Enterprise-RADIUS/README.md) |
 
 ## Packet captures
 
